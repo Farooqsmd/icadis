@@ -220,8 +220,9 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.reset();
       }
 
-      function showDispatchOptions() {
+      function showDispatchOptions(customNotice) {
         if (feedbackEl) {
+          const noticeText = customNotice || 'Direct server delivery is temporarily unavailable. Select your preferred way to transmit your message directly to the conference secretariat:';
           feedbackEl.innerHTML = `
             <div style="border-radius: 8px;">
               <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem;">
@@ -229,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <strong style="font-size: 1.02rem; color: #065f46;">Dispatch Your Query to icadis2028@srecnandyal.edu.in:</strong>
               </div>
               <div style="font-size: 0.88rem; color: #047857; margin-bottom: 0.85rem; line-height: 1.5;">
-                Select your preferred way to transmit your message directly to the conference secretariat:
+                ${noticeText}
               </div>
               <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
                 <a href="${gmailUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="background: #ea4335 !important; border-color: #ea4335 !important; color: #ffffff !important; font-weight: 700;">
@@ -270,6 +271,8 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(({ ok, data }) => {
           if (ok && data && (data.success === true || data.success === 'true')) {
             showSuccessFeedback();
+          } else if (data && data.message && data.message.toLowerCase().includes('activation')) {
+            showDispatchOptions('One-time activation is pending: please check <strong>icadis2028@srecnandyal.edu.in</strong> (Inbox/Spam) and click the <strong>Activate Form</strong> link from FormSubmit. Meanwhile, you can use the 1-click mail buttons below:');
           } else {
             showDispatchOptions();
           }
