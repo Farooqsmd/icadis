@@ -1,0 +1,18 @@
+# Exclude build scripts, docs, and Apache/PHP files from public Vercel deployment
+*.py
+__pycache__
+.git
+.gitignore
+.htaccess
+contact_process.php
+README.md
+assets/*.JPG
+assets/1.jpeg
+assets/2.jpeg
+assets/4.jpeg
+assets/college block*.jpeg
+assets/Conference Committees-updated 30.11.2026.docx
+assets/tourism/ahobilam_gopuram.jpg
+assets/tourism/mahanandi_pushkarini.jpg
+assets/tourism/mahanandi_temple4.jpg
+assets/tourism/srisailam_dam.jpg

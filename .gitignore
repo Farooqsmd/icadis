@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Unused high-res raw camera files and draft source documents
+assets/DSC_*.JPG
+assets/DSC_*.jpg
+assets/1.jpeg
+assets/2.jpeg
+assets/4.jpeg
+assets/college block.jpeg
+assets/college block1.jpeg
+assets/Conference Committees-updated 30.11.2026.docx
+assets/tourism/ahobilam_gopuram.jpg
+assets/tourism/mahanandi_pushkarini.jpg
+assets/tourism/mahanandi_temple4.jpg
+assets/tourism/srisailam_dam.jpg
